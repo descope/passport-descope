@@ -8,7 +8,10 @@
   "types": "dist/index.d.ts",
   "exports": {
     "require": "./dist/cjs/index.cjs.js",
-    "import": "./dist/index.esm.js"
+    "import": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.esm.js"
+    }
   },
   "type": "module",
   "files": [
@@ -22,7 +25,7 @@
     "node": ">= 18.0.0"
   },
   "scripts": {
-    "build": "rimraf dist && rollup -c --bundleConfigAsCjs",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && rollup -c --bundleConfigAsCjs",
     "test": "jest",
     "lint": "eslint src/**/*.ts --fix",
     "format": "prettier . --write --ignore-path .gitignore",
@@ -51,6 +54,7 @@
     "@types/node-fetch": "2.6.13",
     "@typescript-eslint/eslint-plugin": "8.72.1",
     "@typescript-eslint/parser": "8.72.1",
+    "@typescript/native": "npm:typescript@7.0.2",
     "eslint": "10.14.0",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-config-airbnb-typescript": "18.0.0",
@@ -66,12 +70,12 @@
     "jest": "30.5.2",
     "prettier": "3.9.10",
     "rollup": "4.68.0",
-    "rollup-plugin-delete": "3.0.2",
     "rollup-plugin-dts": "6.4.1",
     "@rollup/plugin-terser": "1.0.2",
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
-    "typescript": "7.0.2"
+    "tslib": "2.8.1",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "dependencies": {
     "@descope/node-sdk": "1.10.0"

@@ -8,12 +8,13 @@
     "strict": false,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "declaration": true,
     "declarationDir": "dts",
     "typeRoots": ["./node_modules/@types"],
+    "types": ["jest", "node"],
     "noEmitOnError": true
   },
 
