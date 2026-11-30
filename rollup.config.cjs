@@ -2,15 +2,15 @@ import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
 import fs from 'fs';
-import del from 'rollup-plugin-delete';
 import { dts } from 'rollup-plugin-dts';
-import { terser } from 'rollup-plugin-terser';
+import terser from '@rollup/plugin-terser';
 
 const packageJson = require('./package.json');
 
-const plugins = [
+const plugins = (declarationDir) => [
   typescript({
     tsconfig: './tsconfig.json',
+    declarationDir,
   }),
   commonjs(),
   resolve(),
@@ -28,7 +28,7 @@ export default [
       sourcemap: true,
       exports: 'default',
     },
-    plugins,
+    plugins: plugins('./dist/cjs/dts'),
     external,
   },
   {
@@ -38,17 +38,13 @@ export default [
       format: 'esm',
       sourcemap: true,
     },
-    plugins,
+    plugins: plugins('./dist/dts'),
     external,
   },
   {
     input: './dist/dts/src/index.d.ts',
     output: [{ file: packageJson.types, format: 'esm' }],
-    plugins: [
-      dts(),
-      del({ hook: 'buildEnd', targets: ['./dist/src', './dist/cjs/src'] }),
-      cjsPackage(),
-    ],
+    plugins: [dts(), cjsPackage()],
   },
 ];
 
@@ -56,6 +52,8 @@ function cjsPackage() {
   return {
     name: 'cjsPackage',
     buildEnd: () => {
+      fs.rmSync('./dist/dts', { recursive: true, force: true });
+      fs.rmSync('./dist/cjs/dts', { recursive: true, force: true });
       fs.writeFileSync('./dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }));
     },
   };

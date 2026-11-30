@@ -22,7 +22,7 @@
     "node": ">= 18.0.0"
   },
   "scripts": {
-    "build": "rimraf dist && rollup -c --bundleConfigAsCjs",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && rollup -c --bundleConfigAsCjs",
     "test": "jest",
     "lint": "eslint src/**/*.ts --fix",
     "format": "prettier . --write --ignore-path .gitignore",
@@ -59,7 +59,7 @@
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jest": "29.17.0",
     "eslint-plugin-jest-dom": "5.10.1",
-    "eslint-plugin-jest-formatting": "4.0.0",
+    "eslint-plugin-jest-formatting": "3.1.0",
     "eslint-plugin-no-only-tests": "3.4.0",
     "eslint-plugin-prefer-arrow": "1.2.3",
     "eslint-plugin-prettier": "5.5.7",
@@ -71,7 +71,8 @@
     "@rollup/plugin-terser": "1.0.2",
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
-    "typescript": "7.0.2"
+    "tslib": "^2.8.1",
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "@descope/node-sdk": "1.10.0"
