@@ -42,7 +42,7 @@ passport.use(new DescopeStrategy({
 
 **Optional**
 
-3. `managementKey` - If you would like to also return user information as part of the verifyCallback function, you will need to include a Descope Management Key when you initialize your `DescopeStrategy` object. You can create one in the Company Settings portal [here](https://app.descope.com/settings/company/settings).
+3. `managementKey` - If you would like to also return user information as part of the verifyCallback function, you will need to include a Descope Management Key when you initialize your `DescopeStrategy` object. You can create one in the Company Settings portal [here](https://app.descope.com/settings/company/settings). To load the user details, pass `{ userDetails: true }` as the third (`info`) argument of the verify callback, for example `cb(null, {id: jwtDetails.token.sub}, { userDetails: true })`; the authenticated user is then the Descope user details instead of the object you passed.
 
 ---
 

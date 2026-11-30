@@ -69,8 +69,17 @@ class DescopeStrategy {
         info = info || {};
         return self.fail(self._challenge(401, 'invalid_token', info.message));  
       }
-      // Retrieve user details if requested
-      //  const userDetails = self._descopeClient.management.user.loadByUserId(authInfo.sub);
+      if (info?.userDetails) {
+        return Promise.resolve()
+          .then(() => self._descopeClient.management.user.loadByUserId(authInfo.token.sub))
+          .then((res) => {
+            if (!res.ok) {
+              return self.fail(self._challenge(401, res.error?.errorDescription, res.error?.errorMessage));
+            }
+            return self.success(res.data, info);
+          })
+          .catch((error) => self.error(error));
+      }
       return self.success(user, info);
     };
 
