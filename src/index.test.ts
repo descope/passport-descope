@@ -60,8 +60,14 @@ describe('authenticate', () => {
       error: { errorCode: 'E011003', errorDescription: 'User not found', errorMessage: 'missing user' },
     });
     const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
-    expect(strategy.fail).toHaveBeenCalledWith(expect.stringContaining('error="401"'));
-    expect(strategy.fail).toHaveBeenCalledWith(expect.stringContaining('error_description="User not found"'));
+    expect(strategy.fail).toHaveBeenCalledWith('Bearer realm="Users", error="401", error_description="invalid_token"');
+    expect(strategy.success).not.toHaveBeenCalled();
+  });
+
+  it('fails with a 401 challenge when loading user details returns no data', async () => {
+    const loadByUserId = jest.fn().mockResolvedValue({ ok: true, data: undefined });
+    const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
+    expect(strategy.fail).toHaveBeenCalledWith('Bearer realm="Users", error="401", error_description="invalid_token"');
     expect(strategy.success).not.toHaveBeenCalled();
   });
 
@@ -70,6 +76,7 @@ describe('authenticate', () => {
     const loadByUserId = jest.fn().mockRejectedValue(loadError);
     const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
     expect(strategy.error).toHaveBeenCalledWith(loadError);
+    expect(strategy.fail).not.toHaveBeenCalled();
     expect(strategy.success).not.toHaveBeenCalled();
   });
 });

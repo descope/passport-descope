@@ -7,9 +7,11 @@
   "module": "./dist/index.esm.js",
   "types": "dist/index.d.ts",
   "exports": {
-    "types": "./dist/index.d.ts",
     "require": "./dist/cjs/index.cjs.js",
-    "import": "./dist/index.esm.js"
+    "import": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.esm.js"
+    }
   },
   "type": "module",
   "files": [

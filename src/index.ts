@@ -70,11 +70,10 @@ class DescopeStrategy {
         return self.fail(self._challenge(401, 'invalid_token', info.message));  
       }
       if (info?.userDetails) {
-        return Promise.resolve()
-          .then(() => self._descopeClient.management.user.loadByUserId(authInfo.token.sub))
+        return self._descopeClient.management.user.loadByUserId(authInfo.token.sub)
           .then((res) => {
-            if (!res.ok) {
-              return self.fail(self._challenge(401, res.error?.errorDescription, res.error?.errorMessage));
+            if (!res.ok || !res.data) {
+              return self.fail(self._challenge(401, 'invalid_token'));
             }
             return self.success(res.data, info);
           })
