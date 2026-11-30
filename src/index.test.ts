@@ -1,4 +1,7 @@
+import { Request } from 'express';
+import DescopeClient from '@descope/node-sdk';
 import DescopeStrategy from '.';
+import { tokenFromCookie } from './token';
 
 it('returns some properties', () => {
   expect(
@@ -78,5 +81,32 @@ describe('authenticate', () => {
     expect(strategy.error).toHaveBeenCalledWith(loadError);
     expect(strategy.fail).not.toHaveBeenCalled();
     expect(strategy.success).not.toHaveBeenCalled();
+  });
+});
+
+describe('malformed cookies', () => {
+  const sessionCookie = `${DescopeClient.SessionTokenCookieName}=session-token-value`;
+  const requestWithCookies = (cookie: string) => ({ headers: { cookie } }) as Request;
+
+  it('skips a malformed cookie and still reads the session cookie', () => {
+    expect(tokenFromCookie(requestWithCookies(`a=%; ${sessionCookie}; b=%E0%A4%A`))).toBe(
+      'session-token-value',
+    );
+  });
+
+  it('fails authentication with 401 on a malformed session cookie instead of rejecting', async () => {
+    const verify = jest.fn();
+    const strategy = new DescopeStrategy({ projectId: 'P2NyeltBwxXl01AO1zxIRoqusres', verify });
+    const fail = jest.fn();
+    Object.assign(strategy, { fail });
+
+    await expect(
+      strategy.authenticate.call(
+        strategy as never,
+        requestWithCookies(`a=%; ${DescopeClient.SessionTokenCookieName}=%`),
+      ),
+    ).resolves.toBeUndefined();
+    expect(fail).toHaveBeenCalledWith(expect.stringContaining('error="401"'));
+    expect(verify).not.toHaveBeenCalled();
   });
 });

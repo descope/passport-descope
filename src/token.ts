@@ -13,7 +13,11 @@ export const tokenFromCookie = (request: Request) => {
     if (!name) return;
     const value = rest.join(`=`).trim();
     if (!value) return;
-    list[name] = decodeURIComponent(value);
+    try {
+      list[name] = decodeURIComponent(value);
+    } catch {
+      return;
+    }
   });
 
   return list[DescopeClient.SessionTokenCookieName];
