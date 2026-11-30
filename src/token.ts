@@ -3,7 +3,7 @@ import { Request } from 'express';
 import DescopeClient from '@descope/node-sdk';
 
 export const tokenFromCookie = (request: Request) => {
-  const list: { [key: string]: string } = {};
+  const list = new Map<string, string>();
   const cookieHeader = request.headers?.cookie;
   if (!cookieHeader) return null;
 
@@ -13,10 +13,14 @@ export const tokenFromCookie = (request: Request) => {
     if (!name) return;
     const value = rest.join(`=`).trim();
     if (!value) return;
-    list[name] = decodeURIComponent(value);
+    try {
+      list.set(name, decodeURIComponent(value));
+    } catch {
+      return;
+    }
   });
 
-  return list[DescopeClient.SessionTokenCookieName];
+  return list.get(DescopeClient.SessionTokenCookieName);
 };
 
 export const tokenFromHeader = (request: Request) => {
