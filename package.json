@@ -66,12 +66,11 @@
     "jest": "30.5.2",
     "prettier": "3.9.10",
     "rollup": "4.68.0",
-    "rollup-plugin-delete": "3.0.2",
     "rollup-plugin-dts": "6.4.1",
     "@rollup/plugin-terser": "1.0.2",
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
-    "tslib": "^2.8.1",
+    "tslib": "2.8.1",
     "typescript": "5.9.3"
   },
   "dependencies": {
