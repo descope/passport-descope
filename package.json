@@ -22,7 +22,7 @@
     "url": "git+https://github.com/descope/passport-descope.git"
   },
   "engines": {
-    "node": ">= 18.0.0"
+    "node": ">= 20.0.0"
   },
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && rollup -c --bundleConfigAsCjs",

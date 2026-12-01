@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22, 24]
+        node-version: [20, 22, 24]
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,9 +51,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --ignore-engines --ignore-scripts
         env:
           CI: true
+      - name: Install the packed package as a consumer
+        if: matrix.node-version == 20
+        run: |
+          yarn pack --filename "$RUNNER_TEMP/package.tgz"
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          yarn init --yes
+          yarn add --ignore-scripts "$RUNNER_TEMP/package.tgz"
       - name: Testing
         run: npm test
       - name: Coverage check
