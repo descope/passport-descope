@@ -6,16 +6,21 @@ on:
       - main
 
 env:
-  NODE_VERSION: 22
+  # Node 24 ships npm >= 11.5.1, required for npm trusted publishing (OIDC)
+  NODE_VERSION: 24
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release-please:
     name: 📦 Release Please
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
     steps:
       - name: Generate GitHub App Token
         id: app-token
@@ -29,30 +34,32 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
-      # Publish to npm when a release is created
+  # Publish to npm when a release is created. A separate job, so only these steps get the OIDC token.
+  publish:
+    name: 🚀 Publish to npm
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC)
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: ${{ steps.release.outputs.release_created }}
+        with:
+          persist-credentials: false
 
+      # No registry-url: dependencies are public, and the publish authenticates with OIDC
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          registry-url: 'https://registry.npmjs.org/'
-        if: ${{ steps.release.outputs.release_created }}
+          package-manager-cache: false
 
       - name: Install dependencies
         run: yarn install --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CI_NPM_REGISTRY }}
-        if: ${{ steps.release.outputs.release_created }}
 
       - name: Build
         run: yarn build
-        env:
-          NODE_AUTH_TOKEN: unused-placeholder
-        if: ${{ steps.release.outputs.release_created }}
 
+      # Trusted publisher on npmjs.com: descope/passport-descope, release-please.yml
       - name: Publish to NPM Package Registry
-        run: yarn publish --access=public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CI_NPM_REGISTRY }}
-        if: ${{ steps.release.outputs.release_created }}
+        run: npm publish --access public
