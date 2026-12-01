@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/descope/passport-descope/compare/passport-descope-v1.0.2...passport-descope-v2.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* passport-descope now declares engines node >= 20. Node 18 is end-of-life and is no longer tested.
+
+### Features
+
+* require Node 20 or newer ([#488](https://github.com/descope/passport-descope/issues/488)) ([244ee6b](https://github.com/descope/passport-descope/commit/244ee6bbca8990d5bab345d1adf5a0b52dd87878))
+
 ## [1.0.2](https://github.com/descope/passport-descope/compare/passport-descope-v1.0.1...passport-descope-v1.0.2) (2026-12-01)
 
 
