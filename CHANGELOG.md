@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/descope/passport-descope/compare/passport-descope-v1.0.1...passport-descope-v1.0.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* restore npm publishing in the release workflow ([#482](https://github.com/descope/passport-descope/issues/482)) ([e5c8b09](https://github.com/descope/passport-descope/commit/e5c8b0998541b9dbe7266e9e2a97f093e97da940))
+
 ## [1.0.1](https://github.com/descope/passport-descope/compare/passport-descope-v1.0.0...passport-descope-v1.0.1) (2026-11-30)
 
 
