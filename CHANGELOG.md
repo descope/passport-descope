@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/descope/passport-descope/compare/passport-descope-v2.0.0...passport-descope-v2.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @descope/node-sdk to v2 ([#285](https://github.com/descope/passport-descope/issues/285)) ([6abd62c](https://github.com/descope/passport-descope/commit/6abd62cbf07a164e3a3f088465d0514fbe21283b))
+
 ## [2.0.0](https://github.com/descope/passport-descope/compare/passport-descope-v1.0.2...passport-descope-v2.0.0) (2026-12-01)
 
 
