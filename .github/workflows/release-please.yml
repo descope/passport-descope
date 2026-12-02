@@ -54,11 +54,15 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
 
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
       - name: Install dependencies
-        run: yarn install --ignore-scripts
+        run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Build
-        run: yarn build
+        run: bun run build
 
       # Trusted publisher on npmjs.com: descope/passport-descope, release-please.yml
       - name: Publish to NPM Package Registry

@@ -1,13 +1,11 @@
-/* eslint-disable no-console */
-/* eslint-disable no-underscore-dangle */
-import { Request, Response } from 'express';
-import { StrategyCreatedStatic } from 'passport';
-import { tokenFromHeader, tokenFromCookie } from './token';
 import DescopeClient from '@descope/node-sdk';
+import type { Request } from 'express';
+import type { StrategyCreatedStatic } from 'passport';
+import { tokenFromCookie, tokenFromHeader } from './token';
 
 type VerifyCallback = (
   payload: any,
-  verifyCallback: (err?: Error | null, user?: Object, info?: any) => void,
+  verifyCallback: (err?: Error | null, user?: unknown, info?: any) => void,
   req: Request,
 ) => void;
 
@@ -25,7 +23,7 @@ interface Options {
 }
 
 type DescopeSdk = ReturnType<typeof DescopeClient>;
-type ValidateSessionRes = ReturnType<DescopeSdk["validateJwt"]>;
+type ValidateSessionRes = ReturnType<DescopeSdk['validateJwt']>;
 type AuthenticationInfo = Awaited<ValidateSessionRes>;
 
 /**
@@ -39,50 +37,57 @@ class DescopeStrategy {
   _scope: [string];
 
   constructor(private _options: Options) {
-    this._descopeClient = DescopeClient({ projectId: _options.projectId, managementKey: _options.managementKey });
+    this._descopeClient = DescopeClient({
+      projectId: _options.projectId,
+      managementKey: _options.managementKey,
+    });
     this._realm = _options.realm || 'Users';
     if (_options.scope) {
-      this._scope = (Array.isArray(_options.scope)) ? _options.scope : [ _options.scope ];
+      this._scope = Array.isArray(_options.scope) ? _options.scope : [_options.scope];
     }
   }
 
-  async authenticate(this: StrategyCreatedStatic & DescopeStrategy, req: Request, options?: any): Promise<void> {
-    const self = this;
+  async authenticate(
+    this: StrategyCreatedStatic & DescopeStrategy,
+    req: Request,
+    _authOptions?: any,
+  ): Promise<void> {
     const token = tokenFromHeader(req) || tokenFromCookie(req);
     let authInfo: AuthenticationInfo = null;
     try {
-      authInfo = await self._descopeClient.validateJwt(token);
+      authInfo = await this._descopeClient.validateJwt(token);
     } catch (error) {
       const defaultMessage = 'No valid token provided';
       const message = error instanceof Error ? error.message : defaultMessage;
-      return self.fail(self._challenge(401, message));
+      return this.fail(this._challenge(401, message));
     }
 
-    const verifyCallback = (err?: Error | null, user?: Object, info?: any) => {
+    const verifyCallback = (err?: Error | null, user?: unknown, info?: any) => {
       if (err) {
-        return self.error(err);
+        return this.error(err);
       }
       if (!user) {
-        if (typeof info == 'string') {
-          info = { message: info }
+        if (typeof info === 'string') {
+          info = { message: info };
         }
         info = info || {};
-        return self.fail(self._challenge(401, 'invalid_token', info.message));  
+        return this.fail(this._challenge(401, 'invalid_token', info.message));
       }
       if (info?.userDetails) {
-        return self._descopeClient.management.user.loadByUserId(authInfo.token.sub)
+        return this._descopeClient.management.user
+          .loadByUserId(authInfo.token.sub)
           .then((res) => {
             if (!res.ok || !res.data) {
-              return self.fail(self._challenge(401, 'invalid_token'));
+              return this.fail(this._challenge(401, 'invalid_token'));
             }
-            return self.success(res.data, info);
+            return this.success(res.data, info);
           })
-          .catch((error) => self.error(error));
+          .catch((error) => this.error(error));
       }
-      return self.success(user, info);
+      return this.success(user, info);
     };
 
-    self._options.verify(authInfo, verifyCallback, req);
+    this._options.verify(authInfo, verifyCallback, req);
   }
 
   /**
@@ -93,19 +98,24 @@ class DescopeStrategy {
    * @param uri relevant uri for the error
    * @returns the challenge string
    */
-  _challenge(this: StrategyCreatedStatic & DescopeStrategy, code?: number, desc?: string, uri?: string) {
-    let challenge = 'Bearer realm="' + this._realm + '"';
+  _challenge(
+    this: StrategyCreatedStatic & DescopeStrategy,
+    code?: number,
+    desc?: string,
+    uri?: string,
+  ) {
+    let challenge = `Bearer realm="${this._realm}"`;
     if (this._scope) {
-      challenge += ', scope="' + this._scope.join(' ') + '"';
+      challenge += `, scope="${this._scope.join(' ')}"`;
     }
     if (code) {
-      challenge += ', error="' + code + '"';
+      challenge += `, error="${code}"`;
     }
     if (desc) {
-      challenge += ', error_description="' + desc + '"';
+      challenge += `, error_description="${desc}"`;
     }
     if (uri) {
-      challenge += ', error_uri="' + uri + '"';
+      challenge += `, error_uri="${uri}"`;
     }
     return challenge;
   }

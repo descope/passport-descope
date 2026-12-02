@@ -58,6 +58,8 @@ If you would like to learn more about Passport JS Strategies, please visit their
 
 We appreciate feedback and contribution to this repository!
 
+This repository uses [Bun](https://bun.sh): `bun install`, `bun test`, `bun run lint` ([Biome](https://biomejs.dev)) and `bun run build`.
+
 ### Raise an issue
 
 To provide feedback or report a bug, please [raise an issue on our issue tracker](https://github.com/descope/passport-descope/issues).

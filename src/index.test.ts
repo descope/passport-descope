@@ -1,10 +1,11 @@
-import { Request } from 'express';
+import { describe, expect, it, type Mock, mock } from 'bun:test';
 import DescopeClient from '@descope/node-sdk';
+import type { Request } from 'express';
 import DescopeStrategy from '.';
 import { tokenFromCookie } from './token';
 
 it('returns some properties', () => {
-  expect(
+  expect<unknown>(
     new DescopeStrategy({
       projectId: 'P2NyeltBwxXl01AO1zxIRoqusres',
       verify: (payload, callback) => {
@@ -18,32 +19,35 @@ it('returns some properties', () => {
     },
     _realm: 'Users',
     _descopeClient: expect.any(Object),
-    name: 'descope'
+    name: 'descope',
   });
 });
 
 describe('authenticate', () => {
   const authInfo = { jwt: 'jwt', token: { sub: 'user-id' } };
 
-  const authenticateWith = async (info: any, loadByUserId: jest.Mock) => {
+  const authenticateWith = async (
+    info: any,
+    loadByUserId: Mock<(userId: string) => Promise<unknown>>,
+  ) => {
     const strategy: any = new DescopeStrategy({
       projectId: 'P2NyeltBwxXl01AO1zxIRoqusres',
       verify: (payload, callback) => callback(null, { id: payload.token.sub }, info),
     });
     strategy._descopeClient = {
-      validateJwt: jest.fn().mockResolvedValue(authInfo),
+      validateJwt: mock().mockResolvedValue(authInfo),
       management: { user: { loadByUserId } },
     };
-    strategy.success = jest.fn();
-    strategy.fail = jest.fn();
-    strategy.error = jest.fn();
+    strategy.success = mock();
+    strategy.fail = mock();
+    strategy.error = mock();
     await strategy.authenticate({ headers: { authorization: 'Bearer jwt' } });
     await new Promise(setImmediate);
     return strategy;
   };
 
   it('succeeds with the verified user when user details are not requested', async () => {
-    const loadByUserId = jest.fn();
+    const loadByUserId = mock();
     const strategy = await authenticateWith(undefined, loadByUserId);
     expect(strategy.success).toHaveBeenCalledWith({ id: 'user-id' }, undefined);
     expect(loadByUserId).not.toHaveBeenCalled();
@@ -51,32 +55,40 @@ describe('authenticate', () => {
 
   it('succeeds with the loaded user details when requested', async () => {
     const userDetails = { userId: 'user-id', email: 'user@example.com' };
-    const loadByUserId = jest.fn().mockResolvedValue({ ok: true, data: userDetails });
+    const loadByUserId = mock().mockResolvedValue({ ok: true, data: userDetails });
     const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
     expect(loadByUserId).toHaveBeenCalledWith('user-id');
     expect(strategy.success).toHaveBeenCalledWith(userDetails, { userDetails: true });
   });
 
   it('fails with a 401 challenge when loading user details is not ok', async () => {
-    const loadByUserId = jest.fn().mockResolvedValue({
+    const loadByUserId = mock().mockResolvedValue({
       ok: false,
-      error: { errorCode: 'E011003', errorDescription: 'User not found', errorMessage: 'missing user' },
+      error: {
+        errorCode: 'E011003',
+        errorDescription: 'User not found',
+        errorMessage: 'missing user',
+      },
     });
     const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
-    expect(strategy.fail).toHaveBeenCalledWith('Bearer realm="Users", error="401", error_description="invalid_token"');
+    expect(strategy.fail).toHaveBeenCalledWith(
+      'Bearer realm="Users", error="401", error_description="invalid_token"',
+    );
     expect(strategy.success).not.toHaveBeenCalled();
   });
 
   it('fails with a 401 challenge when loading user details returns no data', async () => {
-    const loadByUserId = jest.fn().mockResolvedValue({ ok: true, data: undefined });
+    const loadByUserId = mock().mockResolvedValue({ ok: true, data: undefined });
     const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
-    expect(strategy.fail).toHaveBeenCalledWith('Bearer realm="Users", error="401", error_description="invalid_token"');
+    expect(strategy.fail).toHaveBeenCalledWith(
+      'Bearer realm="Users", error="401", error_description="invalid_token"',
+    );
     expect(strategy.success).not.toHaveBeenCalled();
   });
 
   it('errors when loading user details rejects', async () => {
     const loadError = new Error('network down');
-    const loadByUserId = jest.fn().mockRejectedValue(loadError);
+    const loadByUserId = mock().mockRejectedValue(loadError);
     const strategy = await authenticateWith({ userDetails: true }, loadByUserId);
     expect(strategy.error).toHaveBeenCalledWith(loadError);
     expect(strategy.fail).not.toHaveBeenCalled();
@@ -95,9 +107,9 @@ describe('malformed cookies', () => {
   });
 
   it('fails authentication with 401 on a malformed session cookie instead of rejecting', async () => {
-    const verify = jest.fn();
+    const verify = mock();
     const strategy = new DescopeStrategy({ projectId: 'P2NyeltBwxXl01AO1zxIRoqusres', verify });
-    const fail = jest.fn();
+    const fail = mock();
     Object.assign(strategy, { fail });
 
     await expect(

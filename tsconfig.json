@@ -1,23 +1,15 @@
 {
   "compilerOptions": {
-    "rootDir": ".",
-    "target": "es2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": false,
-    "skipLibCheck": true,
+    "target": "es2022",
+    "lib": ["es2022"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["bun"],
     "strict": false,
     "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
     "isolatedModules": true,
-    "declaration": true,
-    "declarationDir": "dts",
-    "typeRoots": ["./node_modules/@types"],
-    "types": ["jest", "node"],
-    "noEmitOnError": true
+    "skipLibCheck": true,
+    "noEmit": true
   },
-
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "build", "dist", "test"]
+  "include": ["src", "build.ts"]
 }
