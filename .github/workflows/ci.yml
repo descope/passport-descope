@@ -22,7 +22,7 @@ jobs:
         with:
           bun-version-file: package.json
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Lint
         run: bunx biome ci
       - name: Typecheck
@@ -51,7 +51,7 @@ jobs:
         with:
           bun-version-file: package.json
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Testing
         run: bun test
       - name: Coverage check
@@ -78,7 +78,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Build and pack
         run: |
           bun run build
