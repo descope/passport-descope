@@ -10,7 +10,7 @@ This strategy is designed to help manage authentication and sessions in your exp
 
 ### Requirements
 
-- [Node 12.0.0+](https://nodejs.org/en)
+- [Node 20.0.0+](https://nodejs.org/en)
 
 ### Installation
 
@@ -42,7 +42,7 @@ passport.use(new DescopeStrategy({
 
 **Optional**
 
-3. `managementKey` - If you would like to also return user information as part of the verifyCallback function, you will need to include a Descope Management Key when you initialize your `DescopeStrategy` object. You can create one in the Company Settings portal [here](https://app.descope.com/settings/company/settings).
+3. `managementKey` - If you would like to also return user information as part of the verifyCallback function, you will need to include a Descope Management Key when you initialize your `DescopeStrategy` object. You can create one in the Company Settings portal [here](https://app.descope.com/settings/company/settings). To load the user details, pass `{ userDetails: true }` as the third (`info`) argument of the verify callback, for example `cb(null, {id: jwtDetails.token.sub}, { userDetails: true })`; the authenticated user is then the Descope user details instead of the object you passed.
 
 ---
 
@@ -57,6 +57,8 @@ If you would like to learn more about Passport JS Strategies, please visit their
 ### Contributing
 
 We appreciate feedback and contribution to this repository!
+
+This repository uses [Bun](https://bun.sh): `bun install`, `bun test`, `bun run lint` ([Biome](https://biomejs.dev)) and `bun run build`.
 
 ### Raise an issue
 

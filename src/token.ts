@@ -1,9 +1,8 @@
-/* eslint-disable no-console */
-import { Request } from 'express';
 import DescopeClient from '@descope/node-sdk';
+import type { Request } from 'express';
 
 export const tokenFromCookie = (request: Request) => {
-  const list: { [key: string]: string } = {};
+  const list = new Map<string, string>();
   const cookieHeader = request.headers?.cookie;
   if (!cookieHeader) return null;
 
@@ -13,10 +12,14 @@ export const tokenFromCookie = (request: Request) => {
     if (!name) return;
     const value = rest.join(`=`).trim();
     if (!value) return;
-    list[name] = decodeURIComponent(value);
+    try {
+      list.set(name, decodeURIComponent(value));
+    } catch {
+      return;
+    }
   });
 
-  return list[DescopeClient.SessionTokenCookieName];
+  return list.get(DescopeClient.SessionTokenCookieName);
 };
 
 export const tokenFromHeader = (request: Request) => {
@@ -24,11 +27,11 @@ export const tokenFromHeader = (request: Request) => {
   if (!authHeader) return null;
 
   const parts = authHeader.split(' ');
-  if (parts.length == 2) {
-    const scheme = parts[0], credentials = parts[1];
+  if (parts.length === 2) {
+    const [scheme, credentials] = parts;
     if (/^Bearer$/i.test(scheme)) {
       return credentials;
     }
   }
-  return null
+  return null;
 };
