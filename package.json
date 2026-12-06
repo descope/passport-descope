@@ -21,7 +21,7 @@
     "url": "git+https://github.com/descope/passport-descope.git"
   },
   "engines": {
-    "node": ">= 20.0.0"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "build": "bun run build.ts",
@@ -50,7 +50,7 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
-    "@descope/node-sdk": "2.22.0"
+    "@descope/node-sdk": "3.1.0"
   },
   "packageManager": "bun@1.4.5"
 }

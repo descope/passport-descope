@@ -10,7 +10,7 @@ This strategy is designed to help manage authentication and sessions in your exp
 
 ### Requirements
 
-- [Node 20.0.0+](https://nodejs.org/en)
+- [Node 20.19.0+ or 22.12.0+](https://nodejs.org/en)
 
 ### Installation
 
