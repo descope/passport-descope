@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/descope/passport-descope/compare/passport-descope-v2.0.1...passport-descope-v3.0.0) (2026-12-06)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** ship node-sdk 3.1.0 (ML-DSA-44 verification) ([#501](https://github.com/descope/passport-descope/issues/501))
+
+### Features
+
+* **deps:** ship node-sdk 3.1.0 (ML-DSA-44 verification) ([#501](https://github.com/descope/passport-descope/issues/501)) ([90a5bd9](https://github.com/descope/passport-descope/commit/90a5bd9371624d18158f183d1883a5a8565ee5b5))
+
 ## [2.0.1](https://github.com/descope/passport-descope/compare/passport-descope-v2.0.0...passport-descope-v2.0.1) (2026-12-02)
 
 
