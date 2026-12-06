@@ -1,6 +1,6 @@
 {
   "name": "passport-descope",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "Passport strategy for Descope authentication service",
   "type": "module",
   "main": "./dist/index.cjs",
