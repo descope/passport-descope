@@ -50,7 +50,7 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
-    "@descope/node-sdk": "2.22.0"
+    "@descope/node-sdk": "3.1.0"
   },
   "packageManager": "bun@1.4.5"
 }
