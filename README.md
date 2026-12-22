@@ -44,6 +44,14 @@ passport.use(new DescopeStrategy({
 
 3. `managementKey` - If you would like to also return user information as part of the verifyCallback function, you will need to include a Descope Management Key when you initialize your `DescopeStrategy` object. You can create one in the Company Settings portal [here](https://app.descope.com/settings/company/settings). To load the user details, pass `{ userDetails: true }` as the third (`info`) argument of the verify callback, for example `cb(null, {id: jwtDetails.token.sub}, { userDetails: true })`; the authenticated user is then the Descope user details instead of the object you passed.
 
+4. `audience` - A string or a list of strings. When set, only tokens issued for one of these audiences are accepted, so access tokens issued to other apps are rejected. Session tokens have no `aud` claim by default. Add one with a [JWT template](https://docs.descope.com/management/jwt-templates) before you set this option, or your users' session tokens are rejected.
+
+5. `dpopRequestUrl` - A function that receives the request and returns the absolute URL that the client called. When set, the strategy accepts the `Authorization: DPoP <token>` scheme, and rejects DPoP-bound tokens that have no valid proof in the `DPoP` header. Without it, a DPoP-bound token is accepted without a proof. Build the URL from your public origin, because Express can see an internal host behind a proxy:
+
+```
+dpopRequestUrl: (req) => `https://api.example.com${req.originalUrl}`
+```
+
 ---
 
 If you would like to learn more about Passport JS Strategies, please visit their [website](https://www.passportjs.org/concepts/authentication/strategies/).

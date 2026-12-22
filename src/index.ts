@@ -20,6 +20,10 @@ interface Options {
   realm?: string;
   /** The scopes for the challenge */
   scope?: [string] | string;
+  /** Only accept tokens issued for one of these audiences */
+  audience?: string | string[];
+  /** Returns the absolute URL the client called. Setting it accepts the DPoP scheme and enforces proofs on DPoP-bound tokens */
+  dpopRequestUrl?: (req: Request) => string;
 }
 
 type DescopeSdk = ReturnType<typeof DescopeClient>;
@@ -52,10 +56,19 @@ class DescopeStrategy {
     req: Request,
     _authOptions?: any,
   ): Promise<void> {
-    const token = tokenFromHeader(req) || tokenFromCookie(req);
+    const { audience, dpopRequestUrl } = this._options;
+    const token = tokenFromHeader(req, Boolean(dpopRequestUrl)) || tokenFromCookie(req);
     let authInfo: AuthenticationInfo = null;
     try {
-      authInfo = await this._descopeClient.validateSession(token);
+      authInfo = await this._descopeClient.validateSession(token, {
+        audience,
+        dpop: dpopRequestUrl && {
+          proof: req.headers.dpop as string | undefined,
+          method: req.method,
+          url: dpopRequestUrl(req),
+          authorizationScheme: req.headers.authorization?.split(' ')[0],
+        },
+      });
     } catch (error) {
       const defaultMessage = 'No valid token provided';
       const message = error instanceof Error ? error.message : defaultMessage;
