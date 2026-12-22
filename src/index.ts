@@ -23,7 +23,7 @@ interface Options {
 }
 
 type DescopeSdk = ReturnType<typeof DescopeClient>;
-type ValidateSessionRes = ReturnType<DescopeSdk['validateJwt']>;
+type ValidateSessionRes = ReturnType<DescopeSdk['validateSession']>;
 type AuthenticationInfo = Awaited<ValidateSessionRes>;
 
 /**
@@ -55,7 +55,7 @@ class DescopeStrategy {
     const token = tokenFromHeader(req) || tokenFromCookie(req);
     let authInfo: AuthenticationInfo = null;
     try {
-      authInfo = await this._descopeClient.validateJwt(token);
+      authInfo = await this._descopeClient.validateSession(token);
     } catch (error) {
       const defaultMessage = 'No valid token provided';
       const message = error instanceof Error ? error.message : defaultMessage;

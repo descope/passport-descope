@@ -35,7 +35,7 @@ describe('authenticate', () => {
       verify: (payload, callback) => callback(null, { id: payload.token.sub }, info),
     });
     strategy._descopeClient = {
-      validateJwt: mock().mockResolvedValue(authInfo),
+      validateSession: mock().mockResolvedValue(authInfo),
       management: { user: { loadByUserId } },
     };
     strategy.success = mock();
@@ -118,6 +118,39 @@ describe('malformed cookies', () => {
         requestWithCookies(`a=%; ${DescopeClient.SessionTokenCookieName}=%`),
       ),
     ).resolves.toBeUndefined();
+    expect(fail).toHaveBeenCalledWith(expect.stringContaining('error="401"'));
+    expect(verify).not.toHaveBeenCalled();
+  });
+});
+
+describe('token kinds', () => {
+  const authenticateWithClaims = async (claims: Record<string, unknown>) => {
+    const verify = mock();
+    const strategy: any = new DescopeStrategy({
+      projectId: 'P2NyeltBwxXl01AO1zxIRoqusres',
+      verify,
+    });
+    strategy._descopeClient.validateJwt = mock().mockResolvedValue({ jwt: 'jwt', token: claims });
+    strategy.fail = mock();
+    await strategy.authenticate({ headers: { authorization: 'Bearer jwt' } });
+    return { verify, fail: strategy.fail };
+  };
+
+  it.each([
+    ['a session token', { drn: 'DS' }],
+    ['an access token', { token_type: 'access_token' }],
+  ])('accepts %s', async (_kind, claims) => {
+    const { verify, fail } = await authenticateWithClaims(claims);
+    expect(verify).toHaveBeenCalledTimes(1);
+    expect(fail).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a refresh token', { drn: 'DSR' }],
+    ['an ID token', { token_type: 'id_token' }],
+    ['a token without a kind', { sub: 'user-id' }],
+  ])('fails with a 401 challenge for %s', async (_kind, claims) => {
+    const { verify, fail } = await authenticateWithClaims(claims);
     expect(fail).toHaveBeenCalledWith(expect.stringContaining('error="401"'));
     expect(verify).not.toHaveBeenCalled();
   });

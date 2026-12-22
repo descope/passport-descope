@@ -4,7 +4,7 @@
 
 
 ## Overview
-This strategy is designed to help manage authentication and sessions in your express-based applications. This strategy authenticates users by validating the JWT in either Authorization Bearer or cookie, and provides additional user management features.
+This strategy is designed to help manage authentication and sessions in your express-based applications. This strategy authenticates users by validating the session token in either Authorization Bearer or cookie, and provides additional user management features.
 
 ## Getting started
 
