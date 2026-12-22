@@ -22,14 +22,14 @@ export const tokenFromCookie = (request: Request) => {
   return list.get(DescopeClient.SessionTokenCookieName);
 };
 
-export const tokenFromHeader = (request: Request) => {
+export const tokenFromHeader = (request: Request, acceptDPoPScheme = false) => {
   const authHeader = request.headers?.authorization;
   if (!authHeader) return null;
 
   const parts = authHeader.split(' ');
   if (parts.length === 2) {
     const [scheme, credentials] = parts;
-    if (/^Bearer$/i.test(scheme)) {
+    if (/^Bearer$/i.test(scheme) || (acceptDPoPScheme && /^DPoP$/i.test(scheme))) {
       return credentials;
     }
   }

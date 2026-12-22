@@ -20,10 +20,14 @@ interface Options {
   realm?: string;
   /** The scopes for the challenge */
   scope?: [string] | string;
+  /** Only accept tokens issued for one of these audiences */
+  audience?: string | string[];
+  /** Returns the absolute URL the client called. Setting it accepts the DPoP scheme and enforces proofs on DPoP-bound tokens */
+  dpopRequestUrl?: (req: Request) => string;
 }
 
 type DescopeSdk = ReturnType<typeof DescopeClient>;
-type ValidateSessionRes = ReturnType<DescopeSdk['validateJwt']>;
+type ValidateSessionRes = ReturnType<DescopeSdk['validateSession']>;
 type AuthenticationInfo = Awaited<ValidateSessionRes>;
 
 /**
@@ -52,10 +56,20 @@ class DescopeStrategy {
     req: Request,
     _authOptions?: any,
   ): Promise<void> {
-    const token = tokenFromHeader(req) || tokenFromCookie(req);
+    const { audience, dpopRequestUrl } = this._options;
+    const headerToken = tokenFromHeader(req, Boolean(dpopRequestUrl));
+    const token = headerToken || tokenFromCookie(req);
     let authInfo: AuthenticationInfo = null;
     try {
-      authInfo = await this._descopeClient.validateJwt(token);
+      authInfo = await this._descopeClient.validateSession(token, {
+        audience,
+        dpop: dpopRequestUrl && {
+          proof: req.headers.dpop as string | undefined,
+          method: req.method,
+          url: dpopRequestUrl(req),
+          authorizationScheme: headerToken ? req.headers.authorization?.split(' ')[0] : undefined,
+        },
+      });
     } catch (error) {
       const defaultMessage = 'No valid token provided';
       const message = error instanceof Error ? error.message : defaultMessage;
