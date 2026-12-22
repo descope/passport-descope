@@ -3,6 +3,8 @@
 ## [3.1.0](https://github.com/descope/passport-descope/compare/passport-descope-v3.0.0...passport-descope-v3.1.0) (2026-12-22)
 
 
+**Note:** only session tokens and access tokens are accepted. Refresh tokens and ID tokens now return 401.
+
 ### Features
 
 * validate session tokens, add audience and DPoP options ([#504](https://github.com/descope/passport-descope/issues/504)) ([f30f1e1](https://github.com/descope/passport-descope/commit/f30f1e1b8dc313150bad8d3ac86e727a16aa3d88))
