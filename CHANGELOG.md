@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0](https://github.com/descope/passport-descope/compare/passport-descope-v3.0.0...passport-descope-v3.1.0) (2026-12-22)
+
+
+### Features
+
+* validate session tokens, add audience and DPoP options ([#504](https://github.com/descope/passport-descope/issues/504)) ([f30f1e1](https://github.com/descope/passport-descope/commit/f30f1e1b8dc313150bad8d3ac86e727a16aa3d88))
+
 ## [3.0.0](https://github.com/descope/passport-descope/compare/passport-descope-v2.0.1...passport-descope-v3.0.0) (2026-12-06)
 
 
