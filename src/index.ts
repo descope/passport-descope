@@ -57,7 +57,8 @@ class DescopeStrategy {
     _authOptions?: any,
   ): Promise<void> {
     const { audience, dpopRequestUrl } = this._options;
-    const token = tokenFromHeader(req, Boolean(dpopRequestUrl)) || tokenFromCookie(req);
+    const headerToken = tokenFromHeader(req, Boolean(dpopRequestUrl));
+    const token = headerToken || tokenFromCookie(req);
     let authInfo: AuthenticationInfo = null;
     try {
       authInfo = await this._descopeClient.validateSession(token, {
@@ -66,7 +67,7 @@ class DescopeStrategy {
           proof: req.headers.dpop as string | undefined,
           method: req.method,
           url: dpopRequestUrl(req),
-          authorizationScheme: req.headers.authorization?.split(' ')[0],
+          authorizationScheme: headerToken ? req.headers.authorization?.split(' ')[0] : undefined,
         },
       });
     } catch (error) {

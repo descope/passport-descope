@@ -287,6 +287,15 @@ describe('signed tokens', () => {
       );
     });
 
+    it('accepts an unbound session cookie when the DPoP header has no token', async () => {
+      expectAccepted(
+        await authenticateRequest(enforced, {
+          authorization: 'DPoP',
+          cookie: `${DescopeClient.SessionTokenCookieName}=${sessionToken()}`,
+        }),
+      );
+    });
+
     it('rejects a proof made for another URL', async () => {
       const token = boundToken();
       expectRejected(
