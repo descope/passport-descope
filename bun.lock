@@ -5,7 +5,7 @@
     "": {
       "name": "passport-descope",
       "dependencies": {
-        "@descope/node-sdk": "3.2.0",
+        "@descope/node-sdk": "3.3.0",
       },
       "devDependencies": {
         "@biomejs/biome": "2.6.10",
@@ -42,7 +42,7 @@
 
     "@descope/core-js-sdk": ["@descope/core-js-sdk@2.79.0", "", { "dependencies": { "jwt-decode": "4.0.0", "tslib": "2.8.1" } }, "sha512-Pry/nzecaadl6FW5Fh+TnoBIZwB/CvjEtSY6fq2vyd917OTHr3zrjEMuu4lx7DTJR2snE5YajM3nNv296hxuLA=="],
 
-    "@descope/node-sdk": ["@descope/node-sdk@3.2.0", "", { "dependencies": { "@descope/core-js-sdk": "^2.75.0", "jose": "6.2.19", "tslib": "^2.0.0" } }, "sha512-xfQEptwbZlPkFzf6uyZPCUlYjjMojIE7ICQ7oWkzyZw9V8ZX+rCUW8J8n/MkJxw8HAJhD3u0yY4vGVtlglbxSQ=="],
+    "@descope/node-sdk": ["@descope/node-sdk@3.3.0", "", { "dependencies": { "@descope/core-js-sdk": "^2.75.0", "jose": "6.2.19", "tslib": "^2.0.0" } }, "sha512-++B3VK+3epoEyDuBlzrkAYhbXHIXIG2g4iARTgokpssZTJATdo7f1BrjQoBqrQwi4z6HRzDJB9b/TWgYH2kDVA=="],
 
     "@types/body-parser": ["@types/body-parser@2.2.0", "", { "dependencies": { "@types/connect": "*", "@types/node": "*" } }, "sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg=="],
 
