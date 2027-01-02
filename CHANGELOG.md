@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.1.1](https://github.com/descope/passport-descope/compare/passport-descope-v3.1.0...passport-descope-v3.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @descope/node-sdk to v3.2.0 ([#506](https://github.com/descope/passport-descope/issues/506)) ([c91128a](https://github.com/descope/passport-descope/commit/c91128ad3323d119df73992897663bd9067cd558))
+* **deps:** update dependency @descope/node-sdk to v3.3.0 ([#509](https://github.com/descope/passport-descope/issues/509)) ([60cad51](https://github.com/descope/passport-descope/commit/60cad519e8feb6c202060b7ff7a2777090492053))
+* **deps:** update dependency @descope/node-sdk to v3.4.0 ([#510](https://github.com/descope/passport-descope/issues/510)) ([5a35dfc](https://github.com/descope/passport-descope/commit/5a35dfccb51ae92c2c5a60ef1260cc87ea620bb3))
+* **deps:** update dependency @descope/node-sdk to v3.5.0 ([#512](https://github.com/descope/passport-descope/issues/512)) ([0462272](https://github.com/descope/passport-descope/commit/04622724d6f8997d995e18288618743dfabedb48))
+* **deps:** update dependency @descope/node-sdk to v3.5.1 ([#514](https://github.com/descope/passport-descope/issues/514)) ([1f27a90](https://github.com/descope/passport-descope/commit/1f27a908bbf319f8ca0f74f8bbc4110ac2bb2dce))
+
 ## [3.1.0](https://github.com/descope/passport-descope/compare/passport-descope-v3.0.0...passport-descope-v3.1.0) (2026-12-22)
 
 
